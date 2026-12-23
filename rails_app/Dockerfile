@@ -82,7 +82,9 @@ ENV PATH="${GEM_PATH}/bin:${PATH}"
 COPY --chown=app:app --chmod=644 --from=base ${PROJECT_ROOT} ${PROJECT_ROOT}
 
 # --- system deps + Node 12 from Debian + Java 8 (Temurin) ---
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Debian 11 (bullseye) is EOL; its packages now live on archive.debian.org
+RUN sed -i 's#deb.debian.org#archive.debian.org#' /etc/apt/sources.list \
+  && apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl gnupg wget apt-transport-https \
       default-libmysqlclient-dev \
       nodejs npm \
@@ -165,7 +167,9 @@ ENV PATH="${GEM_PATH}/bin:${PATH}"
 COPY --chown=app:app --chmod=644 --from=base ${PROJECT_ROOT} ${PROJECT_ROOT}
 
 # --- system deps + Node 12 from Debian + Java 8 (Temurin) ---
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Debian 11 (bullseye) is EOL; its packages now live on archive.debian.org
+RUN sed -i 's#deb.debian.org#archive.debian.org#' /etc/apt/sources.list \
+  && apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl gnupg wget apt-transport-https \
       default-libmysqlclient-dev \
       nodejs npm \
