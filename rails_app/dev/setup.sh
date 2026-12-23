@@ -221,7 +221,7 @@ start_or_start_service stop jena
 echo "[$CMD] $(timestamp) Jena service stopped."
 
 # Load the test.ttl file into the Jena Fuseki triple database store
-docker run --rm  --entrypoint /jena-fuseki/tdbloader  --mount source=${VOLUME_PREFIX}rdf_data,target=/fuseki  -v "$(pwd)":/data:ro gitlab.library.upenn.edu/sdbm/jena-fuseki:0c0a566a --loc=/fuseki/databases/sdbm /data/test.ttl
+docker run --rm  --entrypoint /jena-fuseki/tdbloader  --mount source=${VOLUME_PREFIX}rdf_data,target=/fuseki  -v "$(pwd)":/data:ro gitlab.library.upenn.edu/sdbm/jena-fuseki:latest --loc=/fuseki/databases/sdbm /data/test.ttl
 echo "[$CMD] $(timestamp) test.ttl loaded."
 
 # Copy the dataset configuration file into the Jena data storage:
