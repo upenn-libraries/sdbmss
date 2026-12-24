@@ -16,7 +16,7 @@ services:
           - node.labels.solr == true
       replicas: 1
       update_config:
-        order: start-first
+        order: stop-first
         parallelism: 1
     entrypoint:
       - bash
